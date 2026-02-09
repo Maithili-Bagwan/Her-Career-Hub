@@ -1,0 +1,159 @@
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'css/user_style.css' %}">
+
+<div class="dashboard-container">
+
+    <div class="sidebar">
+        <h2>Jobs</h2>
+        <ul class="menu">
+            <li><a href="{% url 'user_dashboard' %}">Dashboard</a></li>
+            <li><a href="{% url 'userprofile' %}">Profile</a></li>
+            <li class="active"><a href="{% url 'userjobs' %}">Jobs</a></li>
+            <li><a href="{% url 'usermessages' %}">Messages</a></li>
+            <li><a href="{% url 'usersettings' %}">Settings</a></li>
+        </ul>
+    </div>
+
+    {% load static %}
+
+<main class="main">
+      <header class="topbar"><h1>Job Posts</h1></header>
+      <section class="table-section">
+        <h2>Available Job Listings</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>Company</th>
+              <th>Status</th>
+              <th>Posted On</th>
+            </tr>
+          </thead>
+          <tbody>
+  <tr>
+    <td>101</td>
+    <td>Frontend Developer</td>
+    <td>Google</td>
+    <td><span class="status success">Active</span></td>
+    <td>01 Jan 2026</td>
+    <td><a href="#" class="apply-btn" onclick="openModal('Frontend Developer')">Apply Now</a></td>
+  </tr>
+  <tr>
+    <td>102</td>
+    <td>Data Analyst</td>
+    <td>Microsoft</td>
+    <td><span class="status success">Active</span></td>
+    <td>02 Jan 2026</td>
+    <td><a href="#" class="apply-btn" onclick="openModal('Data Analyst')">Apply Now</a></td>
+  </tr>
+  <tr>
+  <td>103</td>
+  <td>Backend Developer</td>
+  <td>Amazon</td>
+  <td><span class="status success">Active</span></td>
+  <td>05 Jan 2026</td>
+  <td><a href="#" class="apply-btn" onclick="openModal('Backend Developer')">Apply Now</a></td>
+</tr>
+<tr>
+  <td>104</td>
+  <td>Machine Learning Engineer</td>
+  <td>IBM</td>
+  <td><span class="status success">Active</span></td>
+  <td>06 Jan 2026</td>
+  <td><a href="#" class="apply-btn" onclick="openModal('Machine Learning Engineer')">Apply Now</a></td>
+</tr>
+<tr>
+  <td>105</td>
+  <td>Cybersecurity Analyst</td>
+  <td>Deloitte</td>
+  <td><span class="status pending">Pending</span></td>
+  <td>07 Jan 2026</td>
+  <td><a href="#" class="apply-btn" onclick="openModal('Cybersecurity Analyst')">Apply Now</a></td>
+</tr>
+<tr>
+  <td>106</td>
+  <td>Cloud Architect</td>
+  <td>Accenture</td>
+  <td><span class="status success">Active</span></td>
+  <td>08 Jan 2026</td>
+  <td><a href="#" class="apply-btn" onclick="openModal('Cloud Architect')">Apply Now</a></td>
+</tr>
+<tr>
+  <td>107</td>
+  <td>Business Analyst</td>
+  <td>Capgemini</td>
+  <td><span class="status success">Active</span></td>
+  <td>09 Jan 2026</td>
+  <td><a href="#" class="apply-btn" onclick="openModal('Business Analyst')">Apply Now</a></td>
+</tr>
+<tr>
+  <td>108</td>
+  <td>DevOps Engineer</td>
+  <td>Wipro</td>
+  <td><span class="status pending">Pending</span></td>
+  <td>10 Jan 2026</td>
+  <td><a href="#" class="apply-btn" onclick="openModal('DevOps Engineer')">Apply Now</a></td>
+</tr>
+<tr>
+  <td>109</td>
+  <td>Product Manager</td>
+  <td>Flipkart</td>
+  <td><span class="status success">Active</span></td>
+  <td>11 Jan 2026</td>
+  <td><a href="#" class="apply-btn" onclick="openModal('Product Manager')">Apply Now</a></td>
+</tr>
+<tr>
+  <td>110</td>
+  <td>QA Tester</td>
+  <td>Infosys</td>
+  <td><span class="status success">Active</span></td>
+  <td>12 Jan 2026</td>
+  <td><a href="#" class="apply-btn" onclick="openModal('QA Tester')">Apply Now</a></td>
+</tr>
+</tbody>
+<!-- Modal -->
+<div id="applyModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h2>Apply for <span id="jobTitle"></span></h2>
+    <form>
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="resume">Resume (URL or text):</label>
+      <textarea id="resume" name="resume"></textarea>
+
+      <button type="submit">Submit Application</button>
+    </form>
+  </div>
+</div>
+
+        </table>
+      </section>
+    </main>
+  </div>
+ <script>
+function openModal(jobTitle) {
+  document.getElementById("applyModal").style.display = "block";
+  document.getElementById("jobTitle").innerText = jobTitle;
+}
+
+function closeModal() {
+  document.getElementById("applyModal").style.display = "none";
+}
+
+// Close modal if user clicks outside
+window.onclick = function(event) {
+  let modal = document.getElementById("applyModal");
+  if (event.target == modal) {
+    modal.style.display = "none";
+  }
+}
+</script>
+</body>
+</html>

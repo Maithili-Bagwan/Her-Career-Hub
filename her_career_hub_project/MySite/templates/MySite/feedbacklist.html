@@ -1,0 +1,13 @@
+<h2>User Feedback</h2>
+<a href="{% url 'add_feedback' %}">Add Your Feedback</a>
+<ul>
+  {% for fb in feedbacks %}
+    <li>
+      <strong>{{ fb.user.username }}</strong> got placed at 
+      <em>{{ fb.company }}</em> as <em>{{ fb.role }}</em><br>
+      "{{ fb.feedback_text }}" <small>on {{ fb.created_at }}</small>
+    </li>
+  {% empty %}
+    <li>No feedback yet. Be the first!</li>
+  {% endfor %}
+</ul>

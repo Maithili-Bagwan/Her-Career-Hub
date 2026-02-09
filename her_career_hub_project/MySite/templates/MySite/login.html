@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Her Career Hub</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon">
+</head>
+<body class="auth-bg">
+  <div class="auth-container glass">
+    <a href="{% url 'index' %}" class="back-btn">← Back to Home</a>
+
+   <h2>Welcome Back 💼</h2>
+<p>Login to continue your journey</p>
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert {{ message.tags }}">{{ message }}</div>
+  {% endfor %}
+{% endif %}
+
+<form method="POST" action="{% url 'login' %}">
+  {% csrf_token %}
+  <input type="text" name="username" placeholder="Username" required>
+  <input type="password" name="password" placeholder="Password" required>
+  <button type="submit">Login</button>
+</form>
+
+    <p class="switch-page">Don’t have an account? <a href="{% url 'register' %}">Sign up</a></p>
+  </div>
+</body>
+</html>

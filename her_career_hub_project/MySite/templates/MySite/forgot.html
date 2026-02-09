@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forgot Password | Her Carrier Hub</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="auth-bg">
+  <div class="auth-container glass">
+    <a href="{% url 'login' %}" class="back-btn">← Back to Login</a>
+
+    <h2>Forgot Password 🔐</h2>
+    <p>Enter your email below and we’ll send you a reset link</p>
+
+    <form onsubmit="return false;">
+      <label>Email</label>
+      <input type="email" placeholder="Enter your registered email" required>
+
+      <button class="btn-primary full">Send Reset Link</button>
+    </form>
+
+    <p class="switch-page">
+      Remember your password? <a href= "{% url 'login' %}">Login</a>
+    </p>
+  </div>
+</body>
+</html>

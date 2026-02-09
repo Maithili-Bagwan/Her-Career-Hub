@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Users | Admin Dashboard</title>
+  <link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+</head>
+<body>
+<div class="container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <h2 class="logo">Her Career Hub</h2>
+    <ul class="menu">
+      <li><a href="{% url 'admindashboard' %}"><i class="fa fa-home"></i> Dashboard</a></li>
+      <li class="active"><a href="{% url 'manage_users' %}"><i class="fa fa-users"></i> Manage Users</a></li>
+      <li><a href="{% url 'admin_messages' %}"><i class="fa fa-envelope"></i> Messages</a></li>
+      <li><a href="{% url 'admin_settings' %}"><i class="fa fa-cog"></i> Settings</a></li>
+      <li><a href="{% url 'logout' %}"><i class="fa fa-sign-out"></i> Logout</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main">
+    <header class="topbar">
+      <h1>Manage Users</h1>
+      <div class="admin-profile">
+        <img src="/media/profile_pics/man.png" alt="Admin">
+        <span>Welcome, Admin</span>
+      </div>
+    </header>
+
+    <section class="table-section">
+      <h2>All Users</h2>
+      <table>
+        <tr>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Date Joined</th>
+        </tr>
+        {% for user in users %}
+        <tr>
+          <td>{{ user.username }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.date_joined|date:"d M Y" }}</td>
+           <td>
+              <a href="{% url 'edit_user' user.id %}">Edit</a> |
+              <a href="{% url 'delete_user' user.id %}" onclick="return confirm('Delete this user?');">Delete</a>
+            </td>
+        </tr>
+        
+        {% empty %}
+        <tr><td colspan="3">No users found.</td></tr>
+        {% endfor %}
+      </table>
+    </section>
+  </main>
+</div>
+</body>
+</html>

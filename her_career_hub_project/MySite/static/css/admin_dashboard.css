@@ -1,0 +1,288 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary: #6c63ff;
+  --secondary: #a06bff;
+  --bg-light: #f9f9ff;
+  --dark: #222;
+  --white: #fff;
+  --success: #4CAF50;
+  --pending: #FFC107;
+  --rejected: #F44336;
+  --soft-bg: #f4f4ff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: var(--bg-light);
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.container {
+  display: flex;
+  width: 100%;
+}
+
+/* ---------------- SIDEBAR ---------------- */
+.sidebar {
+  width: 240px;
+  background: var(--primary);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.logo {
+  text-align: center;
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  letter-spacing: 1px;
+}
+
+.menu {
+  list-style: none;
+}
+
+.menu li {
+  padding: 0.8rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.menu li i {
+  margin-right: 10px;
+}
+
+.menu li a {
+  text-decoration: none;
+  color: white;
+  display: block;
+}
+
+.menu li:hover,
+.menu li.active {
+  background: var(--secondary);
+}
+
+/* ---------------- MAIN SECTION ---------------- */
+.main {
+  flex: 1;
+  padding: 1.5rem 2rem;
+  overflow-y: auto;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--white);
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.topbar h1 {
+  font-size: 1.4rem;
+  color: var(--dark);
+}
+
+.admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-profile img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+/* ---------------- DASHBOARD CARDS ---------------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card h3 {
+  color: var(--dark);
+  font-size: 1rem;
+}
+
+.card p {
+  font-size: 1.6rem;
+  color: var(--primary);
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+/* ---------------- TABLE SECTION ---------------- */
+.table-section {
+  background: var(--white);
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.table-section h2 {
+  margin-bottom: 1rem;
+  color: var(--dark);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: var(--primary);
+  color: var(--white);
+}
+
+th, td {
+  text-align: left;
+  padding: 0.8rem;
+}
+
+tbody tr:nth-child(even) {
+  background: #f2f2f2;
+}
+
+.status {
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--white);
+  font-size: 0.9rem;
+}
+
+.status.success { background: var(--success); }
+.status.pending { background: var(--pending); }
+.status.rejected { background: var(--rejected); }
+
+/* ---------------- BUTTONS ---------------- */
+.btn-view, .btn-delete {
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.btn-view {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-delete {
+  background: var(--rejected);
+  color: white;
+}
+
+.btn-view:hover {
+  background: var(--secondary);
+}
+
+.btn-delete:hover {
+  background: #d32f2f;
+}
+
+/* ---------------- MESSAGES PAGE ---------------- */
+.message-box {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.message {
+  background: var(--soft-bg);
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.message h4 {
+  color: var(--primary);
+}
+
+/* ---------------- SETTINGS PAGE ---------------- */
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.settings-form input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  width: 300px;
+}
+
+.settings-form button {
+  width: 150px;
+  align-self: flex-start;
+}
+
+/* ---------------- LOGOUT PAGE ---------------- */
+.logout-box {
+  background: var(--white);
+  margin-top: 3rem;
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logout-box h2 {
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+
+  .main {
+    padding: 1rem;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .settings-form input {
+    width: 100%;
+  }
+}

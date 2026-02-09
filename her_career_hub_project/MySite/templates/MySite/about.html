@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About Us | Her Carrier Hub</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="navbar glass">
+    <div class="container">
+      <h1 class="logo">Her Carrier Hub</h1>
+      <nav>
+       <a href="{% url 'index' %}" >Home</a>
+        <a href="{% url 'about' %}"class="active">About</a>
+        <a href="{% url 'contact' %}">Contact</a>
+        <a href="{% url 'login' %}">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="about-section">
+    <div class="container">
+      <h2>About Us 💫</h2>
+      <p>
+        Her Carrier Hub is a platform created to empower women in technology.
+        We aim to connect aspiring professionals with mentors, career
+        opportunities, and growth resources. Our goal is to inspire confidence,
+        break barriers, and help women build strong, fulfilling careers.
+      </p>
+      <p>
+        We believe in community, learning, and support — because together, we
+        rise higher. Join us and be part of the movement to redefine what
+        success looks like.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Her Carrier Hub | Designed with ❤️ for You</p>
+  </footer>
+
+  <script src="<script src="{% static 'js/script.js' %}"></script></script>
+</body>
+</html>

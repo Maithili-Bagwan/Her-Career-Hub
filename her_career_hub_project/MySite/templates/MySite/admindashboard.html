@@ -1,0 +1,113 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Her Career Hub</title>
+
+  <link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+<div class="hamburger" onclick="toggleSidebar()" aria-label="Toggle sidebar" role="button">
+  <i class="fa fa-bars"></i>
+</div>
+
+<div class="container">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <h2 class="logo">Her Career Hub</h2>
+    <ul class="menu">
+      <li class="active"><a href="{% url 'admindashboard' %}"><i class="fa fa-home"></i> Dashboard</a></li>
+      <li><a href="{% url 'manage_users' %}"><i class="fa fa-users"></i> Manage Users</a></li>
+      <li><a href="{% url 'admin_messages' %}"><i class="fa fa-envelope"></i> Messages</a></li>
+      <li><a href="{% url 'admin_settings' %}"><i class="fa fa-cog"></i> Settings</a></li>
+      <li><a href="{% url 'logout' %}"><i class="fa fa-sign-out"></i> Logout</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+    <header class="topbar">
+      <h1>Admin Dashboard</h1>
+      <div class="admin-profile">
+        <img src="{% static 'C:\Users\bagwa\OneDrive\Desktop\Her_Career_Hub_Project\her_career_hub_project\MySite\static\images\Gemini_Generated_Image_ulsjh4ulsjh4ulsj.png' %}" alt="Admin Profile">
+        <span>Welcome, Admin</span>
+      </div>
+    </header>
+
+    <!-- Cards -->
+    <section class="cards">
+      <div class="card"><h3>Total Users</h3><p>{{ total_users|default:"0" }}</p></div>
+      <div class="card"><h3>Active Jobs</h3><p>{{ active_jobs|default:"0" }}</p></div>
+      <div class="card"><h3>New Messages</h3><p>{{ new_messages|default:"0" }}</p></div>
+      <div class="card"><h3>Reports</h3><p>{{ reports|default:"0" }}</p></div>
+    </section>
+
+    <!-- Chart -->
+    <section class="chart-section">
+      <h2>User Growth Overview</h2>
+      <canvas id="userChart"></canvas>
+    </section>
+
+    <!-- Recent Users Table -->
+    <section class="table-section">
+      <h2>Recent Users</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Date Joined</th>
+            <!-- <th>Actions</th> -->
+          </tr>
+        </thead>
+        <tbody>
+          {% for user in recent_users %}
+          <tr>
+            <td>{{ user.username }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.date_joined|date:"d M Y" }}</td>
+            <!-- <td>
+              <a href="{% url 'edit_user' user.id %}">Edit</a> |
+              <a href="{% url 'delete_user' user.id %}" onclick="return confirm('Delete this user?');">Delete</a>
+            </td> -->
+          </tr>
+          {% empty %}
+          <tr><td colspan="4">No recent users found.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+
+<script>
+function toggleSidebar() {
+  document.getElementById("sidebar").classList.toggle("open");
+}
+
+// Chart.js sample data
+const ctx = document.getElementById('userChart').getContext('2d');
+const userChart = new Chart(ctx, {
+  type: 'line',
+  data: {
+    labels: ["Jan", "Feb", "Mar"],
+    datasets: [{
+      label: 'User Signups',
+      data: [5, 10, 15],
+      borderColor: 'rgba(75, 192, 192, 1)',
+      backgroundColor: 'rgba(75, 192, 192, 0.2)',
+      fill: true,
+      tension: 0.3
+    }]
+  }
+});
+</script>
+</body>
+</html>

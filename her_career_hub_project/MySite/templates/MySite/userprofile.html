@@ -1,0 +1,48 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/user_style.css' %}">
+
+
+{% block content %}
+<div class="dashboard-container">
+
+    <div class="sidebar">
+        <h2>My Profile</h2>
+        <ul class="menu">
+            <li><a href="{% url 'user_dashboard' %}">Dashboard</a></li>
+            <li class="active"><a href="{% url 'userprofile' %}">Profile</a></li>
+            <li><a href="{% url 'userjobs' %}">Jobs</a></li>
+            <li><a href="{% url 'usermessages' %}">Messages</a></li>
+            <li><a href="{% url 'usersettings' %}">Settings</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="profile-section">
+            <div class="profile-card">
+                
+                <img src="{% static 'images/Gemini_Generated_Image_ulsjh4ulsjh4ulsj.png' %}" alt="Profile Image">
+                
+                <h2>{{ request.user.username }}</h2>
+                <p>{{ profile.bio }}</p>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <label>Bio</label>
+                    <input type="text" name="bio" value="{{ profile.bio }}">
+
+                    <label>Phone</label>
+                    <input type="text" name="phone" value="{{ profile.phone }}">
+
+                    <!-- <label>Profile Photo</label>
+                    <img src="{% static 'default-avatar.png' %}" alt="Avatar"> -->
+
+
+                    <button type="submit">Update Profile</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

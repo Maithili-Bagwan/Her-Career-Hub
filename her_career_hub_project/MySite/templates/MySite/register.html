@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up | Her Career Hub</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon">
+</head>
+<body class="auth-bg">
+  <div class="auth-container glass">
+    <a href="{% url 'index' %}" class="back-btn">← Back to Home</a>
+
+    <h2>Create an Account 🌸</h2>
+    <p>Join our community and grow your career</p>
+
+    <!-- Corrected form -->
+    <form method="POST" action="">
+      {% csrf_token %}
+
+      <label>Username</label>
+      <input type="text" name="username" placeholder="Enter your full name" required>
+
+      <label>Email</label>
+      <input type="email" name="email" placeholder="Enter your email" required>
+
+      <label>Password</label>
+      <input type="password" name="password1" placeholder="Create a password" required>
+
+      <label>Confirm Password</label>
+      <input type="password" name="password2" placeholder="Confirm password" required>
+
+      <button type="submit" class="btn-primary full">Sign Up</button>
+    </form>
+
+    <p class="switch-page">Already have an account? <a href="{% url 'login' %}">Login</a></p>
+  </div>
+</body>
+</html>

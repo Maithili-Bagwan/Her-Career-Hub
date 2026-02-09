@@ -1,0 +1,140 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Her Carrier Hub | Home</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar glass">
+    <div class="container">
+      <h1 class="logo">Her Carrier Hub</h1>
+      <nav>
+        <a href="{% url 'index' %}" class="active">Home</a>
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'contact' %}">Contact</a>
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'review' %}">Reviews</a>
+
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content container">
+      <h2>Empowering Women in Tech 👩‍💻</h2>
+      <p>Discover jobs, mentorship, and growth opportunities — all in one place.</p>
+      <a href="{% url 'register' %}" class="btn-cta">Get Started</a>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features container" style="padding-top: 3rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+  <div class="feature">
+    <h3><i class="fa-solid fa-seedling"></i> 🌸 Career Growth</h3>
+    <p>
+    
+        Explore curated resources to upskill and reach your dream career
+      </a>
+    </p>
+  </div>
+
+  <div class="feature">
+    <h3><i class="fa-solid fa-handshake"></i> 🤝 Mentorship</h3>
+    <p>
+     
+        Join a global mentorship program tailored for women in technology
+      </a>
+    </p>
+  </div>
+
+  <div class="feature">
+    <h3><i class="fa-solid fa-briefcase"></i> 💼 Job Opportunities</h3>
+    <p>
+      
+        Discover inclusive job listings and diversity hiring platforms
+      </a>
+    </p>
+  </div>
+</section>
+ <section class="review-preview">
+  <h2>🌟 What People Say</h2>
+  <p>"This platform has truly empowered me to share my journey..."</p>
+  <p>"The initiative is inspiring. It gives women in tech a voice and visibility."</p>
+  <a href="{% url 'review' %}" class="btn">See All Reviews</a>
+</section>
+
+<style>
+  .review-preview {
+    background: #fff3e6;
+    padding: 20px;
+    margin: 30px 0;
+    border-radius: 8px;
+    text-align: center;
+  }
+  .review-preview h2 {
+    color: #444;
+  }
+  .review-preview .btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 15px;
+    background: #0073e6;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+  }
+</style>
+<!-- Courses Section -->
+<section class="courses container">
+  <h2 style="text-align:center; margin-bottom:2rem;">📚 Career-Building Courses</h2>
+
+  <div class="course-grid">
+    <div class="course-card">
+      <h3>👩‍💻 Web Development</h3>
+      <p>Learn HTML, CSS, JavaScript, and Django to build real-world applications.</p>
+      <a href="https://www.coursera.org" target="_blank" class="btn">Explore</a>
+    </div>
+
+    <div class="course-card">
+      <h3>📊 Data Science</h3>
+      <p>Master Python, data analysis, and machine learning to enter tech roles.</p>
+      <a href="https://www.edx.org" target="_blank" class="btn">Explore</a>
+    </div>
+
+    <div class="course-card">
+      <h3>🎨 UI/UX Design</h3>
+      <p>Design user-friendly digital products using Figma and design principles.</p>
+      <a href="https://www.udemy.com" target="_blank" class="btn">Explore</a>
+    </div>
+
+    <div class="course-card">
+      <h3>🔐 Cybersecurity</h3>
+      <p>Learn how to protect systems, networks, and data from cyber threats.</p>
+      <a href="https://www.futurelearn.com" target="_blank" class="btn">Explore</a>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Footer -->
+  <footer style="margin-top:3rem; padding:1.5rem; background:#f4f4f4; text-align:center;">
+    <p>© 2025 Her Carrier Hub | Designed with ❤️ by You</p>
+    <div class="social-links" style="margin-top:1rem;">
+      <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
+    </div>
+  </footer>
+
+  <!-- Fixed script tag -->
+  <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

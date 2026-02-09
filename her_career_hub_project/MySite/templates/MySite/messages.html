@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Messages | Her Career Hub</title>
+  <link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}" />
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <h2 class="logo">Her Career Hub</h2>
+      <ul class="menu">
+        <li><a href="{% url 'admindashboard' %}"><i class="fa fa-home"></i> Dashboard</a></li>
+        <li><a href="{% url 'manage_users' %}"><i class="fa fa-users"></i> Manage Users</a></li>
+        <li><a href="{% url 'jobs' %}"><i class="fa fa-briefcase"></i> Job Posts</a></li>
+        <li class="active"><a href="{% url 'admin_messages' %}"><i class="fa fa-envelope"></i> Messages</a></li>
+        <li><a href="{% url 'settings' %}"><i class="fa fa-cog"></i> Settings</a></li>
+        <li><a href="{% url 'logout' %}"><i class="fa fa-sign-out"></i> Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><h1>Messages</h1></header>
+      <section class="table-section">
+        <h2>Inbox</h2>
+        <div class="message-box">
+          {% for msg in messages %}
+  <div class="message">
+    <h4>{{ msg.sender.username }}</h4>
+    <p>{{ msg.content }}</p>
+    <small>{{ msg.timestamp|date:"d M Y H:i" }}</small>
+  </div>
+{% empty %}
+  <p>No messages found.</p>
+{% endfor %}
+
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+</body>
+</html>

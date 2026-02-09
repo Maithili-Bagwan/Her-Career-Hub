@@ -1,0 +1,35 @@
+{% load static %}
+{% csrf_token %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logout | Her Career Hub</title>
+  <link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}" />
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <h2 class="logo">Her Career Hub</h2>
+      <ul class="menu">
+        <li><a href="{% url 'admndashboard' %}"><i class="fa fa-home"></i> Dashboard</a></li>
+        <li><a href="{% url 'users' %}"><i class="fa fa-users"></i> Manage Users</a></li>
+        <li><a href="{% url 'jobs' %}"><i class="fa fa-briefcase"></i> Job Posts</a></li>
+        <li><a href="{% url 'messages' %}"><i class="fa fa-envelope"></i> Messages</a></li>
+        <li><a href="{% url 'settings' %}"><i class="fa fa-cog"></i> Settings</a></li>
+        <li class="active"><a href="{% url 'logout' %}"><i class="fa fa-sign-out"></i> Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><h1>Logout</h1></header>
+      <div class="logout-box">
+        <h2>You have been logged out successfully.</h2>
+        <a href="{% url 'login' %}" class="btn-view">Login Again</a>
+      </div>
+    </main>
+  </div>
+  <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+</body>
+</html>

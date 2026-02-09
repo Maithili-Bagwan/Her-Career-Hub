@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Users | Her Career Hub</title>
+  <link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}" />
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <h2 class="logo">Her Career Hub</h2>
+      <ul class="menu">
+        <li><a href="{% url 'admindashboard %}"><i class="fa fa-home"></i> Dashboard</a></li>
+        <li class="active"><a href="{% url 'users %}"><i class="fa fa-users"></i> Manage Users</a></li>
+        <li><a href="{% url 'jobs %}"><i class="fa fa-briefcase"></i> Job Posts</a></li>
+        <li><a href="{% url 'messages %}"><i class="fa fa-envelope"></i> Messages</a></li>
+        <li><a href="{% url 'settings %}"><i class="fa fa-cog"></i> Settings</a></li>
+        <li><a href="{% url 'logout %}"><i class="fa fa-sign-out"></i> Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h1>Manage Users</h1>
+      </header>
+
+      <section class="table-section">
+        <h2>Registered Users</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>101</td>
+              <td>Priya Sharma</td>
+              <td>priya@example.com</td>
+              <td>Candidate</td>
+              <td><button class="btn-view">View</button> <button class="btn-delete">Delete</button></td>
+            </tr>
+            <tr>
+              <td>102</td>
+              <td>Neha Patil</td>
+              <td>neha@example.com</td>
+              <td>Recruiter</td>
+              <td><button class="btn-view">View</button> <button class="btn-delete">Delete</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+  <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+</body>
+</html>

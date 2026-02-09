@@ -1,0 +1,68 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/user_style.css' %}">
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Dashboard</h2>
+        <ul class="menu">
+            <li class="active"><a href="{% url 'user_dashboard' %}"><i class="fa fa-home"></i> Dashboard</a></li>
+            <li><a href="{% url 'userprofile' %}"><i class="fa fa-user"></i> Profile</a></li>
+            <li><a href="{% url 'userjobs' %}"><i class="fa fa-briefcase"></i> Jobs</a></li>
+            <li><a href="{% url 'usermessages' %}"><i class="fa fa-envelope"></i> Messages</a></li>
+            <li><a href="{% url 'usersettings' %}"><i class="fa fa-cog"></i> Settings</a></li>
+            <li><a href="{% url 'logout' %}"><i class="fa fa-cog"></i> Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- Main content -->
+    <div class="main-content">
+
+        <div class="topbar">
+            <h3>Welcome <span>{{ request.user.username }}</span></h3>
+            <div class="user-info">
+                <img src="{% static 'images/Gemini_Generated_Image_ulsjh4ulsjh4ulsj.png' %}" onerror="this.src='/static/default-avatar.png';">
+            </div>
+        </div>
+
+        <!-- Dashboard Cards -->
+        <div class="cards">
+            <div class="card">
+                <h4>Applied Jobs</h4>
+                <p>{{ 2 }}</p>
+            </div>
+            <div class="card">
+                <h4>Saved Jobs</h4>
+                <p>{{ saved_count }}</p>
+            </div>
+            <div class="card">
+                <h4>Messages</h4>
+                <p>{{ message_count }}</p>
+            </div>
+        </div>
+
+        <!-- Latest Jobs -->
+        <div class="updates">
+            <h3>Latest Job Posts</h3>
+
+            {% for job in jobs %}
+            <div class="update-item">
+                <h4>{{ job.title }} - {{ job.company }}</h4>
+                <p>{{ job.description|slice:80 }}...</p>
+
+                <a href="{% url 'apply_job' job.id %}">
+                    <button>Apply Job</button>
+                </a>
+
+                <a href="{% url 'save_job' job.id %}">
+                    <button style="margin-left:10px;">Save Job</button>
+                </a>
+            </div>
+            {% empty %}
+            <p>No jobs posted yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+</div>
+
